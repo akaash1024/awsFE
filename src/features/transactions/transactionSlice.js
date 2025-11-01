@@ -1,7 +1,8 @@
 
 
 import { createAsyncThunk, createDraftSafeSelector, createSlice } from "@reduxjs/toolkit";
-import { api } from "../../axios";
+import { api } from "../../api/axios";
+
 
 
 export const fetchTransactions = createAsyncThunk("transactions/fetchTransactions", async (currentPage, { rejectWithValue }) => {
