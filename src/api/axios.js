@@ -1,13 +1,9 @@
 import axios from "axios";
 
-
-
-let API = `https://ecolepay.onrender.com`
-// let API = `http://localhost:3000`
-
+const baseURL = window.location.hostname == "localhost" ? `http://localhost:3000` : "/api"
 
 export const api = axios.create({
-    baseURL: API,
+    baseURL,
     withCredentials: true,
     headers: { "Content-Type": "application/json" },
 })

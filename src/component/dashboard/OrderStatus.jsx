@@ -72,7 +72,7 @@ export const OrderStatus = () => {
               <img
                 src={
                   studentData.avatar ||
-                  `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                  `https://ui-avatars.com/?name=${encodeURIComponent(
                     studentData.name || "User"
                   )}&background=34d399&color=fff`
                 }

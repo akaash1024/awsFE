@@ -1,10 +1,10 @@
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import { api } from "../../api/axios";
+import { api } from "../../axios";
 
 export const loginUser = createAsyncThunk("users/loginUser", async (credentials, { rejectWithValue }) => {
     try {
-        const { data } = await api.post("/api/trustee/login", credentials);
+        const { data } = await api.post("/trustee/login", credentials);
         console.log(data);
 
         return data; // { message, user }
@@ -15,7 +15,7 @@ export const loginUser = createAsyncThunk("users/loginUser", async (credentials,
 
 export const logoutUser = createAsyncThunk("users/logoutUser", async (_, { rejectWithValue }) => {
     try {
-        const { data } = await api.get("/api/trustee/logout");
+        const { data } = await api.get("/trustee/logout");
         console.log(data);
 
         return data;
@@ -26,7 +26,7 @@ export const logoutUser = createAsyncThunk("users/logoutUser", async (_, { rejec
 
 export const fetchCurrentUser = createAsyncThunk("users/fetchCurrentUser", async (_, { rejectWithValue }) => {
     try {
-        const { data } = await api.get("/api/trustee/me");
+        const { data } = await api.get("/trustee/me");
         return data;
     } catch (err) {
         return rejectWithValue(err.response?.data || { message: "Failed to fetch user" });

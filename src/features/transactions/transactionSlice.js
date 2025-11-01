@@ -1,13 +1,13 @@
 
 
 import { createAsyncThunk, createDraftSafeSelector, createSlice } from "@reduxjs/toolkit";
-import { api } from "../../api/axios";
+import { api } from "../../axios";
 
 
 export const fetchTransactions = createAsyncThunk("transactions/fetchTransactions", async (currentPage, { rejectWithValue }) => {
 
     try {
-        const { data } = await api.get(`/api/order/transactions?page=${currentPage}`)
+        const { data } = await api.get(`/order/transactions?page=${currentPage}`)
         console.log(data);
 
 
@@ -24,7 +24,7 @@ export const fetchTransactions = createAsyncThunk("transactions/fetchTransaction
 
 export const fetchTransactionStatus = createAsyncThunk("transactions/fetchTransactionStatus", async (id, { rejectWithValue }) => {
     try {
-        const { data } = await api.get(`/api/order/check-status/${id}`)
+        const { data } = await api.get(`/order/check-status/${id}`)
         return data;
 
     } catch (error) {
